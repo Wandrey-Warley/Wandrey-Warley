@@ -151,6 +151,31 @@
   animation-delay: .6s;
 }
 
+#content .row.enter:nth-of-type(6) {
+  animation-delay: .68s;
+}
+
+/* Capa do card Baralho Interativo: sem imagem no repositório, o visual é
+   feito só em CSS — os quatro naipes sobre o verde-água do portfólio. */
+.baralho-cover {
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-accent), #1c7a6e);
+  display: flex;
+  font-size: 3rem;
+  gap: .75rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 180px;
+}
+
+.baralho-cover .naipe-preto {
+  color: #fff;
+}
+
+.baralho-cover .naipe-vermelho {
+  color: #ff6b6b;
+}
+
 /* Ícones de contato (LinkedIn, WhatsApp, Instagram): surgem com "pop",
    um após o outro, por último — o último termina por volta de 1,15s. */
 .contato-icone {
@@ -158,15 +183,15 @@
 }
 
 .contato-link:nth-child(1) .contato-icone {
-  animation-delay: .68s;
-}
-
-.contato-link:nth-child(2) .contato-icone {
   animation-delay: .76s;
 }
 
-.contato-link:nth-child(3) .contato-icone {
+.contato-link:nth-child(2) .contato-icone {
   animation-delay: .84s;
+}
+
+.contato-link:nth-child(3) .contato-icone {
+  animation-delay: .92s;
 }
 
 /* Quem prefere movimento reduzido vê tudo de uma vez, sem animação. */
