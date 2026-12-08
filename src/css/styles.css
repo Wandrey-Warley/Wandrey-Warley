@@ -220,13 +220,36 @@ header{
   width: 200px;
 }
 
-/* Cria a area de conteudo que sobe depois do header */
+/* Cria a area de conteudo que sobe depois do header.
+   Vidro estilo liquid glass do iOS: o fundo é translúcido e desfoca o
+   papel de parede do header que passa por trás da seção (o header é fixo,
+   então o vidro continua "derretendo" sobre a imagem ao rolar a página).
+   A borda clara, o brilho interno no topo e a sombra externa dão a
+   profundidade do vidro; os cards internos não mudam, então o contraste
+   do texto deles continua o mesmo de antes. */
 .content {
-  /* Fundo quase preto (o #fff anterior aqui era código morto: era sobrescrito na linha seguinte). */
-  background: #000000ee;
-  box-shadow: 0 0 20px 2px rgba(0, 0, 0, .3);
+  /* Fundo padrão (fallback): escuro semitransparente, para o texto
+     continuar legível em navegadores sem backdrop-filter. O vidro de
+     verdade é aplicado no @supports abaixo. */
+  background: rgba(0, 0, 0, .55);
+  background-clip: padding-box;
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 -1px 0 rgba(255, 255, 255, .08),
+    0 -8px 32px rgba(0, 0, 0, .35);
   top: 100vh;
   position: relative;
+}
+
+/* Vidro: só entra quando o navegador sabe desfocar o fundo. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .content {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+  }
 }
 
 /* Aumenta o espacamento interno do card de contatos */
