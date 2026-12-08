@@ -246,9 +246,9 @@ header{
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .content {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
-    -webkit-backdrop-filter: blur(13px) saturate(180%);
-    backdrop-filter: blur(13px) saturate(180%);
+      linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03));
+    -webkit-backdrop-filter: blur(3px) saturate(180%);
+    backdrop-filter: blur(3px) saturate(180%);
   }
 }
 
@@ -369,75 +369,6 @@ header{
   padding: 10px 20px;
   background-color: rgba(0, 0, 0, 0.8);
   box-shadow: 0px 0px 10px #fff;
-  }
-}
-
-/* PAINEL DE TESTE — remover depois.
-   Painel fixo no canto superior direito para testar a transparência e o
-   desfoque do vidro da seção #content. O z-index é maior que o de tudo
-   (header fixo, foto arrastável, cards), então nada cobre o painel. */
-.glass-test-panel {
-  background: rgba(0, 0, 0, .72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, .25);
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
-  box-sizing: border-box;
-  color: #fff;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: .8rem;
-  padding: .8rem;
-  position: fixed;
-  right: 12px;
-  top: 12px;
-  width: 240px;
-  z-index: 99999;
-}
-
-.glass-test-title {
-  font-weight: bold;
-  margin: 0 0 .15rem;
-}
-
-.glass-test-note {
-  color: rgba(255, 255, 255, .7);
-  font-size: .7rem;
-  margin: 0 0 .6rem;
-}
-
-.glass-test-field {
-  display: block;
-  margin-bottom: .6rem;
-}
-
-.glass-test-field span {
-  display: flex;
-  justify-content: space-between;
-}
-
-.glass-test-field input {
-  accent-color: #3bc5b2;
-  width: 100%;
-}
-
-.glass-test-panel button {
-  background: #3bc5b2;
-  border: 0;
-  border-radius: 8px;
-  color: #000;
-  cursor: pointer;
-  font-weight: bold;
-  padding: .45rem .6rem;
-  width: 100%;
-}
-
-/* Em telas pequenas o painel continua cabendo na tela. */
-@media screen and (max-width: 768px) {
-  .glass-test-panel {
-    right: 8px;
-    top: 8px;
-    width: min(240px, calc(100vw - 16px));
   }
 }
 
