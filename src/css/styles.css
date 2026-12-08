@@ -1,3 +1,7 @@
+/* Wandrey Warley — estilos próprios do portfólio.
+   O Bootstrap (src/css/bootstrap.css) vem antes deste arquivo;
+   aqui fica só o que é específico do site: loader, header, cards e contato. */
+
 /* Fonte personalizada usada no nome principal do header */
 @font-face {
   font-family: Lobster;
@@ -220,7 +224,7 @@ header{
 }
 
 /* Ajusta o espacamento do titulo principal e indica interacao com o mouse */
-#tittle {
+#title {
   cursor: pointer;
   margin-bottom: 60px;
 }
@@ -242,11 +246,11 @@ header{
 
 /* Cria a area de conteudo que sobe depois do header */
 .content {
-  background: #fff;
+  /* Fundo quase preto (o #fff anterior aqui era código morto: era sobrescrito na linha seguinte). */
+  background: #000000ee;
   box-shadow: 0 0 20px 2px rgba(0, 0, 0, .3);
   top: 100vh;
   position: relative;
-  background: #000000ee;
 }
 
 /* Aumenta o espacamento interno do card de contatos */
@@ -307,7 +311,7 @@ header{
   font-weight: bold;
   font-family: "Lobster", Helvetica, sans-serif, monospace;
   height: 100vh;
-  background: url("../img/Freepik/gradient-minimalist-background/8270301.jpg")no-repeat;
+  background: url("../img/Freepik/gradient-minimalist-background/8270301.jpg") no-repeat;
   background-size: cover;
   flex-direction: column;
 }

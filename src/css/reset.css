@@ -1,3 +1,7 @@
+/* Reset — zera margens, bordas e estilos padrão do navegador para que
+   o site comece do mesmo ponto em todos os navegadores. Carregado
+   antes do Bootstrap e dos estilos próprios. */
+
 /* ==========================================================================
    Reset
    ========================================================================== */

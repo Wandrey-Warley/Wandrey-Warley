@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-  <!-- Configuracoes basicas da pagina -->
+  <!-- Configurações básicas da página (charset, compatibilidade e viewport) -->
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Wandrey Warley, programador web front-end: projetos em HTML, CSS, JavaScript e Bootstrap.">
 
-  <!-- Arquivos de estilo usados na pagina -->
+  <!-- Folhas de estilo, nesta ordem: reset, Bootstrap e estilos próprios -->
   <link rel="stylesheet" href="./src/css/reset.css">
   <link rel="stylesheet" href="./src/css/bootstrap.css">
   <link rel="stylesheet" href="./src/css/styles.css">
-  <!-- Icone exibido na aba do navegador -->
-  <link rel="shortcut icon" href="./src//img/favicon/black.svg">
+  <!-- Ícone exibido na aba do navegador -->
+  <link rel="shortcut icon" href="./src/img/favicon/black.svg">
 
-  <title>Wandrey Warley</title>
+  <title>Wandrey Warley — Portfólio</title>
 </head>
 
 <body class="is-loading">
@@ -41,25 +42,18 @@
     <header>
       <div class="header titulo d-flex justify-content-center ">
         <!-- Foto de perfil mostrada no topo do site -->
-        <img src="./src/img/Logo/Perfil-circulo.png" class="perfil" alt="Imagem de perfil">
+        <img src="./src/img/Logo/Perfil-circulo.png" class="perfil" alt="Foto de perfil de Wandrey Warley" width="200" height="200">
         <!-- Nome principal do portfolio -->
-        <h1 class="align-self-center display-1" id="tittle">Wandrey Warley</h1>
+        <h1 class="align-self-center display-1" id="title">Wandrey Warley</h1>
         <!-- Pequena apresentacao profissional -->
-        <p class="descricao">Olá, sou programador Web, futuro bacharel em Ciência da computação <br>
+        <p class="descricao">Olá, sou programador Web, futuro bacharel em Ciência da Computação <br>
           Possuo cursos de: JavaScript, jQuery, CSS Flexbox, Wordpress como CMS <br>
           Clique abaixo e conheça um pouco dos meus projetos
         </p>
 
         <!-- Seta que leva o usuario ate a secao de conteudo -->
-        <a href="#content" class="seta-baixo roll"></a>
+        <a href="#content" class="seta-baixo roll" aria-label="Ver projetos"></a>
       </div>
-
-      <!-- <div class="bg_home">
-        <video autoplay loop poster="" width="100%"  class="bg_video">
-          <source src="video/Clouds-bg.mp4" type="video/mp4">
-          <source src="video/Clouds-bg.webm" type="video/webm">
-        </video>   
-      </div>-->
 
     </header>
 
@@ -72,7 +66,7 @@
           <div class="col col-12 col-md-6">
             <div class="card">
               <a href="https://wandrey-warley.github.io/Caravan/">
-                <img src="./src/img/Caravan.png" class="card-img-top" alt="print do site caravan">
+                <img src="./src/img/Caravan.png" class="card-img-top" alt="Print do site Caravan" loading="lazy">
               </a>
               <div class="card-body">
                 <h5 class="card-title">Caravan</h5>
@@ -86,11 +80,11 @@
           <div class="col col-12 col-md-6">
             <div class="card">
               <a href="https://wandrey-warley.github.io/Animais-Fantasticos/">
-                <img src="./src/img/Animais-Fantasticos.png" class="card-img-top" alt="print do site caravan">
+                <img src="./src/img/Animais-Fantasticos.png" class="card-img-top" alt="Print do site Animais Fantasticos" loading="lazy">
               </a>
               <div class="card-body">
                 <h5 class="card-title">Animais Fantasticos</h5>
-                <p class="card-text">Conheça o site Animais Fantasticos, feito com Javascript Puro</p>
+                <p class="card-text">Conheça o site Animais Fantasticos, feito com JavaScript puro</p>
               </div>
             </div>
           </div>
@@ -100,11 +94,11 @@
           <div class="col col-12 col-md-6">
             <div class="card">
               <a href="https://wandrey-warley.github.io/FlexBlog/">
-                <img src="./src/img/FlexBlog.png" class="card-img-top" alt="print do site caravan">
+                <img src="./src/img/FlexBlog.png" class="card-img-top" alt="Print do site FlexBlog" loading="lazy">
               </a>
               <div class="card-body">
                 <h5 class="card-title">FlexBlog</h5>
-                <p class="card-text">Conheça o site Flexblog, feito com CSS</p>
+                <p class="card-text">Conheça o site FlexBlog, feito com CSS</p>
               </div>
             </div>
           </div>
@@ -114,11 +108,11 @@
           <div class="col col-12 col-md-6">
             <div class="card">
               <a href="https://wandrey-warley.github.io/Bikecraft/">
-                <img src="./src/img/bikecraft.png" class="card-img-top" alt="print do site caravan">
+                <img src="./src/img/bikecraft.png" class="card-img-top" alt="Print do site Bikecraft" loading="lazy">
               </a>
               <div class="card-body">
-                <h5 class="card-title">bikecraft</h5>
-                <p class="card-text">Conheça o site Flexblog, feito com webdesign</p>
+                <h5 class="card-title">Bikecraft</h5>
+                <p class="card-text">Conheça o site Bikecraft, feito com HTML, CSS e JavaScript</p>
               </div>
             </div>
           </div>
@@ -190,11 +184,12 @@
 
 
   <!-- Biblioteca jQuery -->
-  <script type="text/javascript" src="js/jquery3.6.0.min.js"></script>
+  <!-- jQuery: precisa carregar antes do Bootstrap e do script.js -->
+  <script defer src="./src/js/jquery3.6.0.min.js"></script>
   <!-- Biblioteca Bootstrap para componentes e comportamentos prontos -->
-  <script src="./src/js/bootstrap.js"></script>
+  <script defer src="./src/js/bootstrap.js"></script>
   <!-- Controla a tela de loading ate o carregamento completo da pagina -->
-  <script src="./src/js/script.js"></script>
+  <script defer src="./src/js/script.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-71KB8DHSY9"></script>
   <script>
@@ -211,7 +206,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
     // Busca os elementos que serao controlados pelo JavaScript.
-    const title = document.getElementById('tittle');
+    const title = document.getElementById('title');
     const footerYear = document.getElementById('footer-year');
 
     // Aplica o efeito de sombra dinamica no titulo principal.
