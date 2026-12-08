@@ -64,6 +64,50 @@
   animation: enter-rise .45s cubic-bezier(.22, 1.36, .36, 1) 0s both;
 }
 
+/* Foto de perfil arrastável: o wrapper é o elemento que se move.
+   O arraste é SÓ um translate (a foto nunca sai do fluxo da página, então
+   os outros textos não se movem), e o deslocamento vai nas variáveis
+   --drag-x/--drag-y, atualizadas pelo JavaScript. A animação de entrada
+   continua na imagem (.perfil), dentro do wrapper, sem conflito.
+   A imagem em si não recebe os eventos do ponteiro (pointer-events: none),
+   para o arraste não brigar com o arrastar nativo do navegador. */
+.perfil-wrap {
+  align-self: center;
+  border-radius: 50%;
+  cursor: grab;
+  display: block;
+  flex-shrink: 0;
+  height: 200px;
+  position: relative;
+  touch-action: none;
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+  transition: transform .25s cubic-bezier(.22, 1.36, .36, 1), box-shadow .25s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  width: 200px;
+  will-change: transform;
+  z-index: 1;
+}
+
+.perfil-wrap .perfil {
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  width: 100%;
+}
+
+/* Enquanto arrasta: sombra grande e profundidade, leve zoom, e sem
+   transição no transform para a foto acompanhar o mouse sem atraso. */
+.perfil-wrap.dragging {
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, .55),
+    0 8px 20px rgba(0, 0, 0, .45);
+  cursor: grabbing;
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) scale(1.05);
+  transition: none;
+  z-index: 10;
+}
+
 #title {
   animation: enter-rise .45s cubic-bezier(.22, 1.36, .36, 1) .07s both;
 }
@@ -135,6 +179,12 @@
   .contato-icone,
   .roll {
     animation: none;
+  }
+
+  /* Sem transição no arraste: a foto vai direto para onde foi solta.
+     O arraste em si continua funcionando, pois é uma ação do usuário. */
+  .perfil-wrap {
+    transition: none;
   }
 }
 

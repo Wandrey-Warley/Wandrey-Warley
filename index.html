@@ -24,8 +24,15 @@
     <!-- Header principal com foto, nome e descricao -->
     <header>
       <div class="header titulo d-flex justify-content-center ">
-        <!-- Foto de perfil mostrada no topo do site -->
-        <img src="./src/img/Logo/Perfil-circulo.png" class="perfil" alt="Foto de perfil de Wandrey Warley" width="200" height="200">
+        <!-- Foto de perfil mostrada no topo do site.
+             Ela pode ser arrastada com o mouse ou o toque: o elemento que se move
+             é o wrapper (.perfil-wrap), não a imagem — assim o arraste (translate
+             no wrapper) não disputa o transform com a animação de entrada, que
+             continua na imagem (.perfil). A foto nunca sai do fluxo da página,
+             então os outros textos não se movem. -->
+        <span class="perfil-wrap" id="perfil-wrap">
+          <img src="./src/img/Logo/Perfil-circulo.png" class="perfil" alt="Foto de perfil de Wandrey Warley — arraste para mover" width="200" height="200" draggable="false">
+        </span>
         <!-- Nome principal do portfolio -->
         <h1 class="align-self-center display-1" id="title">Wandrey Warley</h1>
         <!-- Pequena apresentacao profissional -->
@@ -171,6 +178,8 @@
   <script defer src="./src/js/jquery3.6.0.min.js"></script>
   <!-- Biblioteca Bootstrap para componentes e comportamentos prontos -->
   <script defer src="./src/js/bootstrap.js"></script>
+  <!-- Scripts próprios do portfólio (foto de perfil arrastável) -->
+  <script defer src="./src/js/script.js"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-71KB8DHSY9"></script>
   <script>
