@@ -128,3 +128,59 @@ document.addEventListener('DOMContentLoaded', () => {
   // Segurança extra: nunca deixar o arrastar nativo do navegador agir.
   wrap.addEventListener('dragstart', (event) => event.preventDefault());
 });
+
+// PAINEL DE TESTE — remover depois.
+// Sliders fixos no canto superior direito para testar a transparência e o
+// desfoque do vidro da seção #content, ao vivo, antes de escolher os
+// valores finais. Valores atuais (padrão): transparência 93% e desfoque 13px.
+// Transparência t (0–100): opacidade do branco no topo = (100 − t) / 100 e
+// embaixo = topo × 0,3. Ou seja, t=93 dá topo 0,07 e embaixo ~0,02, igual
+// ao atual; t=100 dá vidro totalmente transparente; t=0 dá branco opaco.
+document.addEventListener('DOMContentLoaded', () => {
+  const content = document.getElementById('content');
+  const transparency = document.getElementById('glass-transparency');
+  const blur = document.getElementById('glass-blur');
+  const transparencyValue = document.getElementById('glass-transparency-value');
+  const blurValue = document.getElementById('glass-blur-value');
+  const resetButton = document.getElementById('glass-test-reset');
+
+  if (!content || !transparency || !blur || !transparencyValue || !blurValue) {
+    return;
+  }
+
+  // Valores atuais do vidro, para o botão "Voltar ao atual".
+  const DEFAULT_TRANSPARENCY = 93;
+  const DEFAULT_BLUR = 13;
+
+  // Aplica os valores dos sliders na seção #content, ao vivo.
+  const applyGlass = () => {
+    const transparencyPercent = Number(transparency.value);
+    const topOpacity = (100 - transparencyPercent) / 100;
+    const bottomOpacity = topOpacity * 0.3;
+    content.style.background =
+      `linear-gradient(180deg, rgba(255, 255, 255, ${topOpacity.toFixed(3)}), ` +
+      `rgba(255, 255, 255, ${bottomOpacity.toFixed(3)}))`;
+
+    const blurPx = Number(blur.value);
+    content.style.webkitBackdropFilter = `blur(${blurPx}px) saturate(180%)`;
+    content.style.backdropFilter = `blur(${blurPx}px) saturate(180%)`;
+
+    transparencyValue.textContent = `${transparencyPercent}%`;
+    blurValue.textContent = `${blurPx}px`;
+  };
+
+  // "input" atualiza enquanto o slider desliza, não só ao soltar.
+  transparency.addEventListener('input', applyGlass);
+  blur.addEventListener('input', applyGlass);
+
+  // Volta para os valores atuais do vidro (93% e 13px).
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      transparency.value = String(DEFAULT_TRANSPARENCY);
+      blur.value = String(DEFAULT_BLUR);
+      applyGlass();
+    });
+  }
+
+  applyGlass();
+});
