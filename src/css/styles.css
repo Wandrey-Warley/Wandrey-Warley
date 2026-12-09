@@ -176,6 +176,34 @@
   color: #ff6b6b;
 }
 
+/* Capa genérica dos cards de projetos sem imagem no repositório, no mesmo
+   padrão do .baralho-cover: símbolos de texto sobre gradiente. */
+.projeto-cover {
+  align-items: center;
+  display: flex;
+  font-size: 3rem;
+  gap: .75rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 180px;
+}
+
+.projeto-cover span {
+  color: #fff;
+}
+
+.cover-roguelike {
+  background: linear-gradient(135deg, #5b2d8e, #2b1055);
+}
+
+.cover-gtavi {
+  background: linear-gradient(135deg, #ff7a59, #6a1b9a);
+}
+
+.cover-liberdade {
+  background: linear-gradient(135deg, #c62828, #4e342e);
+}
+
 /* Ícones de contato (LinkedIn, WhatsApp, Instagram): surgem com "pop",
    um após o outro, por último — o último termina por volta de 1,15s. */
 .contato-icone {
